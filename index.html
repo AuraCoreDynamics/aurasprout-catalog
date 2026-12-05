@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSprout Application Catalog</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --card-border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #238636;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); padding: 1.5rem; }
+    header { max-width: 1200px; margin: 0 auto 1.5rem auto; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .controls { max-width: 1200px; margin: 0 auto 1.25rem auto; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+    input, select { background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); border-radius: 6px; padding: 0.45rem 0.75rem; }
+    .tags-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag-btn { background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer; }
+    .tag-btn.active { border-color: var(--accent); color: var(--accent); }
+    .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .app-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; }
+    .card-header { display: flex; align-items: center; gap: 0.75rem; }
+    .app-avatar { width: 38px; height: 38px; border-radius: 8px; background: #1f6feb; display: grid; place-items: center; font-weight: 700; }
+    .app-title { font-weight: 600; font-size: 1.05rem; }
+    .app-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 0.4rem; margin-top: 0.15rem; }
+    .version-badge, .channel-badge, .pill { background: #21262d; padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.75rem; }
+    .app-desc { color: var(--muted); font-size: 0.88rem; margin-top: 0.6rem; }
+    .tags-list { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .ext-links { display: flex; gap: 0.5rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .ext-link {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      border-radius: 4px;
+      padding: 0.15rem 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ext-link:hover {
+      background: rgba(88, 166, 255, 0.22);
+      border-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .checksum-bar { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; margin: 0.4rem 0; }
+    .copy-btn { background: #21262d; color: var(--text); border: 1px solid var(--card-border); border-radius: 5px; padding: 0.15rem 0.45rem; cursor: pointer; }
+    .buttons-row { display: flex; gap: 0.5rem; }
+    .btn-native-installer {
+      display: block;
+      background: linear-gradient(135deg, rgba(88, 166, 255, 0.15) 0%, rgba(35, 134, 54, 0.2) 100%);
+      border: 1px solid #58a6ff;
+      color: #58a6ff;
+      text-decoration: none;
+      text-align: center;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-native-installer:hover {
+      background: rgba(88, 166, 255, 0.25);
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.3);
+      color: #ffffff;
+    }
+    .btn-install { flex: 1; background: var(--green); color: #fff; border: none; border-radius: 6px; padding: 0.45rem; cursor: pointer; font-weight: 600; }
+    .btn-download { background: #21262d; color: var(--text); border: 1px solid var(--card-border); border-radius: 6px; padding: 0.45rem 0.75rem; text-decoration: none; font-size: 0.85rem; }
+    .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); display: none; align-items: center; justify-content: center; }
+    .modal-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; max-width: 600px; width: 92%; padding: 1.25rem; }
+    pre { background: #0d1117; border: 1px solid var(--card-border); padding: 0.75rem; border-radius: 6px; overflow-x: auto; margin: 0.75rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AuraSprout Application Catalog</h1>
+    <p class="sub">Unified zero-privilege AuraCore application catalog | Updated: 2026-12-05 14:37:03 UTC | Apps: 3</p>
+  </header>
+  <div class="controls">
+    <input id="search-input" type="search" placeholder="Filter applications...">
+    <select id="channel-filter">
+      <option value="all">All channels</option>
+      <option value="stable">stable</option>
+      <option value="preview">preview</option>
+      <option value="canary">canary</option>
+      <option value="nightly">nightly</option>
+    </select>
+    <div class="tags-bar"><button class="tag-btn active" type="button" data-tag="all">All</button>
+<button class="tag-btn" type="button" data-tag="aurarouter">aurarouter</button>
+<button class="tag-btn" type="button" data-tag="aurasprout">aurasprout</button>
+<button class="tag-btn" type="button" data-tag="benchmarks">benchmarks</button>
+<button class="tag-btn" type="button" data-tag="benchwarmer">benchwarmer</button>
+<button class="tag-btn" type="button" data-tag="catalog">catalog</button>
+<button class="tag-btn" type="button" data-tag="cell">cell</button>
+<button class="tag-btn" type="button" data-tag="desktop">desktop</button>
+<button class="tag-btn" type="button" data-tag="inference">inference</button>
+<button class="tag-btn" type="button" data-tag="installer">installer</button>
+<button class="tag-btn" type="button" data-tag="llm">llm</button>
+<button class="tag-btn" type="button" data-tag="mcp">mcp</button>
+<button class="tag-btn" type="button" data-tag="oracle">oracle</button>
+<button class="tag-btn" type="button" data-tag="routing">routing</button></div>
+  </div>
+  <div id="app-grid" class="grid">
+        <div class="app-card" data-app-id="aurarouter" data-channel="stable">
+          <div>
+            <div class="card-header">
+              <div class="app-avatar">A</div>
+              <div class="header-text">
+                <div class="app-title" title="AuraRouter - Multi-Model MCP Routing Fabric">AuraRouter - Multi-Model MCP Routing Fabric</div>
+                <div class="app-meta">
+                  <span class="app-slug">aurarouter</span>
+                  <span class="version-badge">v0.6.0</span>
+                  <span class="channel-badge">stable</span>
+                </div>
+              </div>
+            </div>
+            <p class="app-desc">Multi-model MCP routing fabric for local and cloud LLMs with PySide6 desktop GUI and AuraGrid MAS host</p>
+            <div class="tags-list"><span class="pill">aurarouter</span> <span class="pill">mcp</span> <span class="pill">routing</span> <span class="pill">llm</span> <span class="pill">inference</span></div>
+            <div class="ext-links"><a href="https://auracoredynamics.com/aurarouter/" target="_blank" rel="noopener noreferrer" class="ext-link" title="Website">&#127760; Website</a> <a href="https://github.com/AuraCoreDynamics/aurarouter.git" target="_blank" rel="noopener noreferrer" class="ext-link" title="Source / Git Repository">&#128187; Source</a></div>
+          </div>
+          <div class="card-actions">
+            <select class="ver-select" aria-label="Available versions"><option value="0.6.0">v0.6.0 (stable · git)</option></select>
+            <div class="checksum-bar" title="Git Commit: 322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2">
+              <span>Git Commit:</span>
+              <span class="checksum-hash">322ba7a6e38923c1...</span>
+              <button class="copy-btn" type="button" onclick="copyText(&quot;322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2&quot;, this)">Copy</button>
+            </div>
+            
+            <div class="buttons-row">
+              <button class="btn-install" type="button" onclick="openInstallModalFromCard(this, &quot;aurarouter&quot;, &quot;0.6.0&quot;)">
+                Install CLI Command
+              </button>
+              <a href="https://github.com/AuraCoreDynamics/aurarouter.git" target="_blank" rel="noopener noreferrer" class="btn-download">Git Repo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card" data-app-id="aurasprout" data-channel="stable">
+          <div>
+            <div class="card-header">
+              <div class="app-avatar">A</div>
+              <div class="header-text">
+                <div class="app-title" title="AuraSprout - Off-Grid Local App Hub &amp; Packager">AuraSprout - Off-Grid Local App Hub &amp; Packager</div>
+                <div class="app-meta">
+                  <span class="app-slug">aurasprout</span>
+                  <span class="version-badge">v0.2.0</span>
+                  <span class="channel-badge">stable</span>
+                </div>
+              </div>
+            </div>
+            <p class="app-desc">Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process &amp; MAS runner.</p>
+            <div class="tags-list"><span class="pill">aurasprout</span> <span class="pill">catalog</span> <span class="pill">installer</span> <span class="pill">cell</span> <span class="pill">desktop</span></div>
+            <div class="ext-links"><a href="https://auracoredynamics.com/aurasprout/" target="_blank" rel="noopener noreferrer" class="ext-link" title="Website">&#127760; Website</a> <a href="https://github.com/AuraCoreDynamics/aurasprout.git" target="_blank" rel="noopener noreferrer" class="ext-link" title="Source / Git Repository">&#128187; Source</a></div>
+          </div>
+          <div class="card-actions">
+            <select class="ver-select" aria-label="Available versions"><option value="0.2.0">v0.2.0 (stable · git)</option></select>
+            <div class="checksum-bar" title="Git Commit: b1b4b77fe544422d0bb4a5f8f1757b95a8e21bbf">
+              <span>Git Commit:</span>
+              <span class="checksum-hash">b1b4b77fe544422d...</span>
+              <button class="copy-btn" type="button" onclick="copyText(&quot;b1b4b77fe544422d0bb4a5f8f1757b95a8e21bbf&quot;, this)">Copy</button>
+            </div>
+            <div style="margin: 0.4rem 0;">
+              <a href="./installers/aurasprout-0.2.0-installer.zip" class="btn-native-installer" download>
+                &#11015; Download Native Installer (.zip)
+              </a>
+            </div>
+            <div class="buttons-row">
+              <button class="btn-install" type="button" onclick="openInstallModalFromCard(this, &quot;aurasprout&quot;, &quot;0.2.0&quot;)">
+                Install CLI Command
+              </button>
+              <a href="https://github.com/AuraCoreDynamics/aurasprout.git" target="_blank" rel="noopener noreferrer" class="btn-download">Git Repo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card" data-app-id="benchwarmer" data-channel="stable">
+          <div>
+            <div class="card-header">
+              <div class="app-avatar">B</div>
+              <div class="header-text">
+                <div class="app-title" title="BenchWarmer - Offline LLM Benchmark Oracle">BenchWarmer - Offline LLM Benchmark Oracle</div>
+                <div class="app-meta">
+                  <span class="app-slug">benchwarmer</span>
+                  <span class="version-badge">v0.1.0</span>
+                  <span class="channel-badge">stable</span>
+                </div>
+              </div>
+            </div>
+            <p class="app-desc">Offline Zero-Dependency LLM Benchmark Oracle &amp; Pareto Routing GUI</p>
+            <div class="tags-list"><span class="pill">benchwarmer</span> <span class="pill">benchmarks</span> <span class="pill">oracle</span> <span class="pill">llm</span> <span class="pill">routing</span></div>
+            <div class="ext-links"><a href="https://auracoredynamics.com" target="_blank" rel="noopener noreferrer" class="ext-link" title="Website">&#127760; Website</a> <a href="https://github.com/AuraCoreDynamics/BenchWarmer.git" target="_blank" rel="noopener noreferrer" class="ext-link" title="Source / Git Repository">&#128187; Source</a></div>
+          </div>
+          <div class="card-actions">
+            <select class="ver-select" aria-label="Available versions"><option value="0.1.0">v0.1.0 (stable · git)</option></select>
+            <div class="checksum-bar" title="Git Commit: 9a53564a22f447256114fac47614ee6854d82ba2">
+              <span>Git Commit:</span>
+              <span class="checksum-hash">9a53564a22f44725...</span>
+              <button class="copy-btn" type="button" onclick="copyText(&quot;9a53564a22f447256114fac47614ee6854d82ba2&quot;, this)">Copy</button>
+            </div>
+            
+            <div class="buttons-row">
+              <button class="btn-install" type="button" onclick="openInstallModalFromCard(this, &quot;benchwarmer&quot;, &quot;0.1.0&quot;)">
+                Install CLI Command
+              </button>
+              <a href="https://github.com/AuraCoreDynamics/BenchWarmer.git" target="_blank" rel="noopener noreferrer" class="btn-download">Git Repo</a>
+            </div>
+          </div>
+        </div></div>
+  <div id="install-modal" class="modal">
+    <div class="modal-box">
+      <h2 id="modal-app-title">Deploy Application</h2>
+      <pre id="modal-code"></pre>
+      <button id="modal-copy-btn" class="btn-install" type="button" onclick="copyModalCode()">Copy Command</button>
+      <button class="copy-btn" type="button" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+  <script>
+    const CATALOG_URL = "./catalog.json";
+    const MANIFEST = {"catalogName": "AuraSprout Application Catalog", "description": "Unified zero-privilege AuraCore application catalog", "version": "1.0.0", "baseUrl": null, "updatedAt": "2026-12-05T14:37:03.770335+00:00", "apps": {"aurarouter": {"appId": "aurarouter", "name": "AuraRouter - Multi-Model MCP Routing Fabric", "displayName": "AuraRouter - Multi-Model MCP Routing Fabric", "latestVersion": "0.6.0", "channel": "stable", "isDefault": false, "versions": {"0.6.0": {"version": "0.6.0", "channel": "stable", "releaseDate": "2026-12-05T14:37:03.770300+00:00", "sourceType": "git", "gitUrl": "https://github.com/AuraCoreDynamics/aurarouter.git", "gitRef": "main", "gitCommitSha": "322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2", "manifestSha256": "c45e2c133239c315a2e531d6d35faccd70fd449f820b9ce8823b6a734daddfbe", "manifestUri": "channels/stable/aurarouter.manifest.json", "entrypointCommand": "-m aurarouter.gui.app"}}, "createdAt": "2026-12-05T14:37:03.770341+00:00", "updatedAt": "2026-12-05T14:37:03.770346+00:00", "description": "Multi-model MCP routing fabric for local and cloud LLMs with PySide6 desktop GUI and AuraGrid MAS host", "websiteUrl": "https://auracoredynamics.com/aurarouter/", "repositoryUrl": "https://github.com/AuraCoreDynamics/aurarouter.git", "tags": ["aurarouter", "mcp", "routing", "llm", "inference"]}, "aurasprout": {"appId": "aurasprout", "name": "AuraSprout - Off-Grid Local App Hub & Packager", "displayName": "AuraSprout - Off-Grid Local App Hub & Packager", "latestVersion": "0.2.0", "channel": "stable", "isDefault": false, "versions": {"0.2.0": {"version": "0.2.0", "channel": "stable", "releaseDate": "2026-12-05T14:34:57.937896+00:00", "sourceType": "git", "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git", "gitRef": "main", "gitCommitSha": "b1b4b77fe544422d0bb4a5f8f1757b95a8e21bbf", "manifestSha256": "1faa26d3c053bed4dbeaeee366b6b79774f482cf5ace4362a006ae8f6d175052", "manifestUri": "channels/stable/aurasprout.manifest.json", "entrypointCommand": "-m aurasprout desktop", "defaultPort": 8770, "artifacts": ["assets/*.ico", "assets/*.png"]}}, "createdAt": "2026-12-05T14:34:57.937960+00:00", "updatedAt": "2026-12-05T14:34:57.937969+00:00", "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.", "websiteUrl": "https://auracoredynamics.com/aurasprout/", "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git", "tags": ["aurasprout", "catalog", "installer", "cell", "desktop"]}, "benchwarmer": {"appId": "benchwarmer", "name": "BenchWarmer - Offline LLM Benchmark Oracle", "displayName": "BenchWarmer - Offline LLM Benchmark Oracle", "latestVersion": "0.1.0", "channel": "stable", "isDefault": false, "versions": {"0.1.0": {"version": "0.1.0", "channel": "stable", "releaseDate": "2026-12-05T14:35:52.642472+00:00", "sourceType": "git", "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git", "gitRef": "main", "gitCommitSha": "9a53564a22f447256114fac47614ee6854d82ba2", "manifestSha256": "ba38bd00902156f3e10626b60cc09b5a6e8723a67e649fa9da28a7a921c347d7", "manifestUri": "channels/stable/benchwarmer.manifest.json", "entrypointCommand": "-m benchwarmer.cli gui"}}, "createdAt": "2026-12-05T14:35:52.642509+00:00", "updatedAt": "2026-12-05T14:35:52.642514+00:00", "description": "Offline Zero-Dependency LLM Benchmark Oracle & Pareto Routing GUI", "websiteUrl": "https://auracoredynamics.com", "repositoryUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git", "tags": ["benchwarmer", "benchmarks", "oracle", "llm", "routing"]}}};
+    let activeTag = "all";
+    function filterCards() {
+      const q = (document.getElementById("search-input").value || "").toLowerCase();
+      const ch = document.getElementById("channel-filter").value;
+      document.querySelectorAll(".app-card").forEach((card) => {
+        const appId = card.dataset.appId;
+        const entry = (MANIFEST.apps || {})[appId] || {};
+        const text = (appId + " " + (entry.displayName || "") + " " + (entry.description || "")).toLowerCase();
+        const tags = entry.tags || [];
+        const matchQ = !q || text.includes(q);
+        const matchCh = ch === "all" || card.dataset.channel === ch;
+        const matchTag = activeTag === "all" || tags.includes(activeTag);
+        card.style.display = (matchQ && matchCh && matchTag) ? "flex" : "none";
+      });
+    }
+    document.getElementById("search-input").addEventListener("input", filterCards);
+    document.getElementById("channel-filter").addEventListener("change", filterCards);
+    document.querySelectorAll(".tag-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tag-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTag = btn.dataset.tag;
+        filterCards();
+      });
+    });
+    function copyText(text, btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    }
+    function openInstallModalFromCard(btn, appId, fallbackVersion) {
+      const card = btn ? btn.closest(".app-card") : null;
+      const sel = card ? card.querySelector(".ver-select") : null;
+      const ver = (sel && sel.value) ? sel.value : fallbackVersion;
+      openInstallModal(appId, ver);
+    }
+    function openInstallModal(appId, version) {
+      document.getElementById("modal-app-title").textContent = "Install " + appId + " v" + version;
+      document.getElementById("modal-code").textContent =
+        'aurasprout install ' + appId + ' --version ' + version + ' --from-catalog "' + CATALOG_URL + '"';
+      document.getElementById("install-modal").style.display = "flex";
+    }
+    function closeModal() { document.getElementById("install-modal").style.display = "none"; }
+    function copyModalCode() {
+      const code = document.getElementById("modal-code").textContent;
+      copyText(code, document.getElementById("modal-copy-btn"));
+    }
+  </script>
+</body>
+</html>

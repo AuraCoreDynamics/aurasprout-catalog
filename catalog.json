@@ -1,0 +1,116 @@
+{
+  "catalogName": "AuraSprout Application Catalog",
+  "description": "Unified zero-privilege AuraCore application catalog",
+  "version": "1.0.0",
+  "baseUrl": null,
+  "updatedAt": "2026-12-05T14:37:03.770335+00:00",
+  "apps": {
+    "aurarouter": {
+      "appId": "aurarouter",
+      "name": "AuraRouter - Multi-Model MCP Routing Fabric",
+      "displayName": "AuraRouter - Multi-Model MCP Routing Fabric",
+      "latestVersion": "0.6.0",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "0.6.0": {
+          "version": "0.6.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-05T14:37:03.770300+00:00",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/aurarouter.git",
+          "gitRef": "main",
+          "gitCommitSha": "322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2",
+          "manifestSha256": "c45e2c133239c315a2e531d6d35faccd70fd449f820b9ce8823b6a734daddfbe",
+          "manifestUri": "channels/stable/aurarouter.manifest.json",
+          "entrypointCommand": "-m aurarouter.gui.app"
+        }
+      },
+      "createdAt": "2026-12-05T14:37:03.770341+00:00",
+      "updatedAt": "2026-12-05T14:37:03.770346+00:00",
+      "description": "Multi-model MCP routing fabric for local and cloud LLMs with PySide6 desktop GUI and AuraGrid MAS host",
+      "websiteUrl": "https://auracoredynamics.com/aurarouter/",
+      "repositoryUrl": "https://github.com/AuraCoreDynamics/aurarouter.git",
+      "tags": [
+        "aurarouter",
+        "mcp",
+        "routing",
+        "llm",
+        "inference"
+      ]
+    },
+    "aurasprout": {
+      "appId": "aurasprout",
+      "name": "AuraSprout - Off-Grid Local App Hub & Packager",
+      "displayName": "AuraSprout - Off-Grid Local App Hub & Packager",
+      "latestVersion": "0.2.0",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "0.2.0": {
+          "version": "0.2.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-05T14:34:57.937896+00:00",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+          "gitRef": "main",
+          "gitCommitSha": "b1b4b77fe544422d0bb4a5f8f1757b95a8e21bbf",
+          "manifestSha256": "1faa26d3c053bed4dbeaeee366b6b79774f482cf5ace4362a006ae8f6d175052",
+          "manifestUri": "channels/stable/aurasprout.manifest.json",
+          "entrypointCommand": "-m aurasprout desktop",
+          "defaultPort": 8770,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ]
+        }
+      },
+      "createdAt": "2026-12-05T14:34:57.937960+00:00",
+      "updatedAt": "2026-12-05T14:34:57.937969+00:00",
+      "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.",
+      "websiteUrl": "https://auracoredynamics.com/aurasprout/",
+      "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+      "tags": [
+        "aurasprout",
+        "catalog",
+        "installer",
+        "cell",
+        "desktop"
+      ]
+    },
+    "benchwarmer": {
+      "appId": "benchwarmer",
+      "name": "BenchWarmer - Offline LLM Benchmark Oracle",
+      "displayName": "BenchWarmer - Offline LLM Benchmark Oracle",
+      "latestVersion": "0.1.0",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "0.1.0": {
+          "version": "0.1.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-05T14:35:52.642472+00:00",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
+          "gitRef": "main",
+          "gitCommitSha": "9a53564a22f447256114fac47614ee6854d82ba2",
+          "manifestSha256": "ba38bd00902156f3e10626b60cc09b5a6e8723a67e649fa9da28a7a921c347d7",
+          "manifestUri": "channels/stable/benchwarmer.manifest.json",
+          "entrypointCommand": "-m benchwarmer.cli gui"
+        }
+      },
+      "createdAt": "2026-12-05T14:35:52.642509+00:00",
+      "updatedAt": "2026-12-05T14:35:52.642514+00:00",
+      "description": "Offline Zero-Dependency LLM Benchmark Oracle & Pareto Routing GUI",
+      "websiteUrl": "https://auracoredynamics.com",
+      "repositoryUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
+      "tags": [
+        "benchwarmer",
+        "benchmarks",
+        "oracle",
+        "llm",
+        "routing"
+      ]
+    }
+  }
+}
