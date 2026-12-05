@@ -3,8 +3,53 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-05T14:37:03.770335+00:00",
+  "updatedAt": "2026-12-05T23:18:05.003724+00:00",
   "apps": {
+    "auracode": {
+      "appId": "auracode",
+      "name": "AuraCode - Unified DevSecOps & BLACK Deterministic Engineering Plane",
+      "displayName": "AuraCode - Unified DevSecOps & BLACK Deterministic Engineering Plane",
+      "latestVersion": "1.1.0",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "1.1.0": {
+          "version": "1.1.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-05T23:18:05.003724+00:00",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/auracode.git",
+          "gitRef": "main",
+          "gitCommitSha": "216234329059b3b6009c714af00ed06c1eab037a",
+          "manifestSha256": "6142a450df2ff83aa4c761869b2218b9438f080467afd3097b97da8f15b66c76",
+          "manifestUri": "channels/stable/auracode.manifest.json",
+          "entrypointCommand": "python -m black_framework.cli ui --port {port}",
+          "defaultPort": 8765,
+          "artifacts": [
+            "src/black_framework/schemas/*.json",
+            "src/black_framework/framework_registry.yaml",
+            "src/black_framework/packs/*.md"
+          ],
+          "changelog": "Steve left this shit off for some reson (sabotage obvi)"
+        }
+      },
+      "createdAt": "2026-12-05T23:18:05.003724+00:00",
+      "updatedAt": "2026-12-05T23:18:05.003724+00:00",
+      "description": "Terminal-native, vendor-agnostic AI coding assistant powered by Federated Mixture-of-Experts",
+      "websiteUrl": "https://github.com/AuraCoreDynamics/auracode",
+      "repositoryUrl": "https://github.com/AuraCoreDynamics/auracode.git",
+      "tags": [
+        "auracode",
+        "black",
+        "deterministic",
+        "dag",
+        "architecture-graph",
+        "preflight",
+        "sbom",
+        "workbench",
+        "control-plane"
+      ]
+    },
     "aurarouter": {
       "appId": "aurarouter",
       "name": "AuraRouter - Multi-Model MCP Routing Fabric",
