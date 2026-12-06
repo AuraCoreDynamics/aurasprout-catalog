@@ -3,7 +3,7 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-05T23:18:05.003724+00:00",
+  "updatedAt": "2026-12-06T15:13:12.433931+00:00",
   "apps": {
     "auracode": {
       "appId": "auracode",
@@ -17,6 +17,7 @@
           "version": "1.1.0",
           "channel": "stable",
           "releaseDate": "2026-12-05T23:18:05.003724+00:00",
+          "sourceFingerprint": "git:216234329059b3b6009c714af00ed06c1eab037a",
           "sourceType": "git",
           "gitUrl": "https://github.com/AuraCoreDynamics/auracode.git",
           "gitRef": "main",
@@ -62,6 +63,7 @@
           "version": "0.6.0",
           "channel": "stable",
           "releaseDate": "2026-12-05T14:37:03.770300+00:00",
+          "sourceFingerprint": "git:322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2",
           "sourceType": "git",
           "gitUrl": "https://github.com/AuraCoreDynamics/aurarouter.git",
           "gitRef": "main",
@@ -88,7 +90,7 @@
       "appId": "aurasprout",
       "name": "AuraSprout - Off-Grid Local App Hub & Packager",
       "displayName": "AuraSprout - Off-Grid Local App Hub & Packager",
-      "latestVersion": "0.2.0",
+      "latestVersion": "0.2.1",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -96,6 +98,7 @@
           "version": "0.2.0",
           "channel": "stable",
           "releaseDate": "2026-12-05T14:34:57.937896+00:00",
+          "sourceFingerprint": "git:b1b4b77fe544422d0bb4a5f8f1757b95a8e21bbf",
           "sourceType": "git",
           "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
           "gitRef": "main",
@@ -108,10 +111,38 @@
             "assets/*.ico",
             "assets/*.png"
           ]
+        },
+        "0.2.1": {
+          "version": "0.2.1",
+          "channel": "stable",
+          "releaseDate": "2026-12-06T15:13:12.433915+00:00",
+          "releaseId": "0.2.1",
+          "sourceFingerprint": "git:86bd426f40627ff58c6fc28cd5b52dc5f508350e",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+          "gitRef": "main",
+          "gitBranch": "main",
+          "gitCommitSha": "86bd426f40627ff58c6fc28cd5b52dc5f508350e",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "86bd426f40627ff58c6fc28cd5b52dc5f508350e",
+            "materializedAt": "2026-12-06T15:13:12.433894+00:00"
+          },
+          "manifestSha256": "195baa939aef1dc479d9f3c9ea9bf81ce3b02554185fc4df2597695b0799cd15",
+          "manifestUri": "channels/stable/aurasprout.manifest.json",
+          "entrypointCommand": "-m aurasprout desktop",
+          "defaultPort": 8770,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ]
         }
       },
       "createdAt": "2026-12-05T14:34:57.937960+00:00",
-      "updatedAt": "2026-12-05T14:34:57.937969+00:00",
+      "updatedAt": "2026-12-06T15:13:12.433941+00:00",
       "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.",
       "websiteUrl": "https://auracoredynamics.com/aurasprout/",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
@@ -121,7 +152,11 @@
         "installer",
         "cell",
         "desktop"
-      ]
+      ],
+      "tracks": {
+        "stable": "0.2.1",
+        "branch:main": "0.2.1"
+      }
     },
     "benchwarmer": {
       "appId": "benchwarmer",
@@ -135,6 +170,7 @@
           "version": "0.1.0",
           "channel": "stable",
           "releaseDate": "2026-12-05T14:35:52.642472+00:00",
+          "sourceFingerprint": "git:9a53564a22f447256114fac47614ee6854d82ba2",
           "sourceType": "git",
           "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
           "gitRef": "main",

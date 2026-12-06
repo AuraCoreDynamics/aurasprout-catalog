@@ -1,7 +1,7 @@
 {
   "appId": "aurasprout",
   "name": "AuraSprout - Off-Grid Local App Hub & Packager",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "services": [
     {
       "masId": "aurasprout-ui",
@@ -25,7 +25,14 @@
       "name": "desktop-hub",
       "context": "Python",
       "entryCommand": "-m aurasprout desktop",
-      "description": "Launch AuraSprout Desktop Hub (Catalogs, Process Monitor, MAS Services & MVenv Manager)",
+      "description": "Launch AuraSprout Desktop Hub (pywebview with browser fallback)",
+      "iconPath": "assets/aurasprout.ico"
+    },
+    {
+      "name": "desktop-tk",
+      "context": "Python",
+      "entryCommand": "-m aurasprout tk",
+      "description": "Launch Legacy AuraSprout Tkinter Desktop Hub",
       "iconPath": "assets/aurasprout.ico"
     },
     {
