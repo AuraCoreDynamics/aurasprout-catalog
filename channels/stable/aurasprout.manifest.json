@@ -1,7 +1,7 @@
 {
   "appId": "aurasprout",
   "name": "AuraSprout - Off-Grid Local App Hub & Packager",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "services": [
     {
       "masId": "aurasprout-ui",
