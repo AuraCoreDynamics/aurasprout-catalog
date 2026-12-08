@@ -3,7 +3,7 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-08T15:29:57.139261+00:00",
+  "updatedAt": "2026-12-08T21:07:25.819832+00:00",
   "apps": {
     "auracode": {
       "appId": "auracode",
@@ -90,7 +90,7 @@
       "appId": "aurasprout",
       "name": "AuraSprout - Off-Grid Local App Hub & Packager",
       "displayName": "AuraSprout - Off-Grid Local App Hub & Packager",
-      "latestVersion": "0.2.5",
+      "latestVersion": "0.2.6",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -251,10 +251,38 @@
             "assets/*.ico",
             "assets/*.png"
           ]
+        },
+        "0.2.6": {
+          "version": "0.2.6",
+          "channel": "stable",
+          "releaseDate": "2026-12-08T21:07:20.861344+00:00",
+          "releaseId": "0.2.6",
+          "sourceFingerprint": "git:174e5ec0fd96bf9951f6381ba1bf6c6a4fda9094",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+          "gitRef": "main",
+          "gitBranch": "main",
+          "gitCommitSha": "174e5ec0fd96bf9951f6381ba1bf6c6a4fda9094",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "174e5ec0fd96bf9951f6381ba1bf6c6a4fda9094",
+            "materializedAt": "2026-12-08T21:07:20.861344+00:00"
+          },
+          "manifestSha256": "7fcd792c5b79ea8d12ed5f1df363ab33e1ab13f103318b14e53c882f346fb0ac",
+          "manifestUri": "channels/stable/aurasprout.manifest.json",
+          "entrypointCommand": "-m aurasprout desktop",
+          "defaultPort": 8770,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ]
         }
       },
       "createdAt": "2026-12-05T14:34:57.937960+00:00",
-      "updatedAt": "2026-12-08T15:29:57.139306+00:00",
+      "updatedAt": "2026-12-08T21:07:20.861344+00:00",
       "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.",
       "websiteUrl": "https://auracoredynamics.com/aurasprout/",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
@@ -266,15 +294,15 @@
         "desktop"
       ],
       "tracks": {
-        "stable": "0.2.5",
-        "branch:main": "0.2.5"
+        "stable": "0.2.6",
+        "branch:main": "0.2.6"
       }
     },
     "benchwarmer": {
       "appId": "benchwarmer",
       "name": "BenchWarmer - Offline LLM Benchmark Oracle",
       "displayName": "BenchWarmer - Offline LLM Benchmark Oracle",
-      "latestVersion": "0.1.1",
+      "latestVersion": "0.1.2",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -313,10 +341,33 @@
           "manifestSha256": "cc7d184b31db3e6af1dcba62555109d259f82ebf2818d7a3ee7d0bffc706a483",
           "manifestUri": "channels/stable/benchwarmer.manifest.json",
           "entrypointCommand": "-m benchwarmer.cli gui"
+        },
+        "0.1.2": {
+          "version": "0.1.2",
+          "channel": "stable",
+          "releaseDate": "2026-12-08T21:07:24.688920+00:00",
+          "releaseId": "0.1.2",
+          "sourceFingerprint": "git:54f762bee1cbcbb4c10415f4e64d3d1a31817872",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
+          "gitRef": "main",
+          "gitBranch": "main",
+          "gitCommitSha": "54f762bee1cbcbb4c10415f4e64d3d1a31817872",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "54f762bee1cbcbb4c10415f4e64d3d1a31817872",
+            "materializedAt": "2026-12-08T21:07:24.688920+00:00"
+          },
+          "manifestSha256": "d4143fa27fd4263e246c0cabdaf512627eb09d6ea32bba9929900d88872b46f5",
+          "manifestUri": "channels/stable/benchwarmer.manifest.json",
+          "entrypointCommand": "-m benchwarmer.cli gui"
         }
       },
       "createdAt": "2026-12-05T14:35:52.642509+00:00",
-      "updatedAt": "2026-12-06T18:43:48.111849+00:00",
+      "updatedAt": "2026-12-08T21:07:24.688920+00:00",
       "description": "Offline Zero-Dependency LLM Benchmark Oracle & Pareto Routing GUI",
       "websiteUrl": "https://auracoredynamics.com",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
@@ -328,8 +379,62 @@
         "routing"
       ],
       "tracks": {
-        "stable": "0.1.1",
-        "branch:main": "0.1.1"
+        "stable": "0.1.2",
+        "branch:main": "0.1.2"
+      }
+    },
+    "bijou": {
+      "appId": "bijou",
+      "name": "Bijou - Strategic Capability & Investment Orchestration Engine",
+      "displayName": "Bijou - Strategic Capability & Investment Orchestration Engine",
+      "latestVersion": "2.0.3",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "2.0.3": {
+          "version": "2.0.3",
+          "channel": "stable",
+          "releaseDate": "2026-12-08T21:07:25.819832+00:00",
+          "releaseId": "2.0.3",
+          "sourceFingerprint": "git:4e7464277652bfae8f41471a34bbdd0bde67a33e",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/smsiebe/bijou.git",
+          "gitRef": "main",
+          "gitBranch": "main",
+          "gitCommitSha": "4e7464277652bfae8f41471a34bbdd0bde67a33e",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/smsiebe/bijou.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "4e7464277652bfae8f41471a34bbdd0bde67a33e",
+            "materializedAt": "2026-12-08T21:07:25.819832+00:00"
+          },
+          "manifestSha256": "ec9016c4cba5e73f0612e5a5a79fbf8d9c66d7e46dc15ac4e90bfd5519203784",
+          "manifestUri": "channels/stable/bijou.manifest.json",
+          "entrypointCommand": "bijou --mode desktop",
+          "defaultPort": 8000,
+          "artifacts": [
+            "datasets/*.json",
+            "datasets/*.yaml",
+            "datasets/*.jsonl"
+          ]
+        }
+      },
+      "createdAt": "2026-12-08T21:07:25.819832+00:00",
+      "updatedAt": "2026-12-08T21:07:25.819832+00:00",
+      "description": "Organizations, Interests DAG, Stateful Efforts & Bill of Efforts Portfolio Engine with Integrated Python SDK and Offline Web UI",
+      "websiteUrl": "https://auracoredynamics.com/aurasprout/catalog/",
+      "repositoryUrl": "https://github.com/smsiebe/bijou.git",
+      "tags": [
+        "portfolio",
+        "causal-graph",
+        "decision-support",
+        "analytics"
+      ],
+      "tracks": {
+        "stable": "2.0.3",
+        "branch:main": "2.0.3"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "appId": "aurasprout",
   "name": "AuraSprout - Off-Grid Local App Hub & Packager",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "services": [
     {
       "masId": "aurasprout-ui",
@@ -13,6 +13,18 @@
       "pythonConfig": {
         "pythonExecutable": "python",
         "arguments": "-m aurasprout ui --port 8770"
+      }
+    },
+    {
+      "masId": "aurasprout-tray",
+      "mode": "LocalOnly",
+      "runtime": "Python",
+      "restartPolicy": "OnFailure",
+      "maxRestartAttempts": 3,
+      "displayName": "AuraSprout Tray & Catalog Sync Agent",
+      "pythonConfig": {
+        "pythonExecutable": "python",
+        "arguments": "-m aurasprout tray"
       }
     }
   ],
