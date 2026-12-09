@@ -3,7 +3,7 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-09T14:53:51.091255+00:00",
+  "updatedAt": "2026-12-09T20:25:19.901266+00:00",
   "apps": {
     "auracode": {
       "appId": "auracode",
@@ -31,7 +31,10 @@
             "src/black_framework/framework_registry.yaml",
             "src/black_framework/packs/*.md"
           ],
-          "changelog": "Steve left this shit off for some reson (sabotage obvi)"
+          "changelog": "Steve left this shit off for some reson (sabotage obvi)",
+          "custom": {
+            "mvenv": "auracore"
+          }
         }
       },
       "createdAt": "2026-12-05T23:18:05.003724+00:00",
@@ -49,7 +52,10 @@
         "sbom",
         "workbench",
         "control-plane"
-      ]
+      ],
+      "custom": {
+        "mvenv": "auracore"
+      }
     },
     "aurarouter": {
       "appId": "aurarouter",
@@ -70,7 +76,10 @@
           "gitCommitSha": "322ba7a6e38923c1d75d3a8f5eda12f0eb055aa2",
           "manifestSha256": "c45e2c133239c315a2e531d6d35faccd70fd449f820b9ce8823b6a734daddfbe",
           "manifestUri": "channels/stable/aurarouter.manifest.json",
-          "entrypointCommand": "-m aurarouter.gui.app"
+          "entrypointCommand": "-m aurarouter.gui.app",
+          "custom": {
+            "mvenv": "auracore"
+          }
         }
       },
       "createdAt": "2026-12-05T14:37:03.770341+00:00",
@@ -84,7 +93,69 @@
         "routing",
         "llm",
         "inference"
-      ]
+      ],
+      "custom": {
+        "mvenv": "auracore"
+      }
+    },
+    "auraseed": {
+      "appId": "auraseed",
+      "name": "AuraSeed - Sovereign Runtime & MVenv Manager",
+      "displayName": "AuraSeed - Sovereign Runtime & MVenv Manager",
+      "latestVersion": "1.2.1",
+      "channel": "stable",
+      "isDefault": false,
+      "versions": {
+        "1.2.1": {
+          "version": "1.2.1",
+          "channel": "stable",
+          "releaseDate": "2026-12-09T20:25:19.901266+00:00",
+          "releaseId": "1.2.1",
+          "sourceFingerprint": "git:2f75e26ca4a9342b36203a25a96d755ab9ee74e4",
+          "sourceType": "git",
+          "gitUrl": "https://github.com/AuraCoreDynamics/auraseed.git",
+          "gitRef": "main",
+          "gitBranch": "main",
+          "gitCommitSha": "2f75e26ca4a9342b36203a25a96d755ab9ee74e4",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/auraseed.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "2f75e26ca4a9342b36203a25a96d755ab9ee74e4",
+            "materializedAt": "2026-12-09T20:25:19.901266+00:00"
+          },
+          "manifestSha256": "c615d1ec6cf27d0e4a82cf067f26fac832ad52a137ace6deb98dfd8c5a46fe7d",
+          "manifestUri": "channels/stable/auraseed.manifest.json",
+          "entrypointCommand": "-m auraseed gui",
+          "defaultPort": 7099,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
+        }
+      },
+      "createdAt": "2026-12-09T20:25:19.901266+00:00",
+      "updatedAt": "2026-12-09T20:25:19.901266+00:00",
+      "description": "Zero-privilege Python runtime discovery, capability probing, sovereign virtual environment (mvenv) engine, and Start Menu / launcher lifecycle manager.",
+      "websiteUrl": "https://auracoredynamics.com/auraseed/",
+      "repositoryUrl": "https://github.com/AuraCoreDynamics/auraseed.git",
+      "tags": [
+        "auraseed",
+        "mvenv",
+        "runtime",
+        "sovereign"
+      ],
+      "tracks": {
+        "stable": "1.2.1",
+        "branch:main": "1.2.1"
+      },
+      "custom": {
+        "mvenv": "auracore"
+      }
     },
     "aurasprout": {
       "appId": "aurasprout",
@@ -110,7 +181,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.1": {
           "version": "0.2.1",
@@ -138,7 +212,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.2": {
           "version": "0.2.2",
@@ -166,7 +243,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.3": {
           "version": "0.2.3",
@@ -194,7 +274,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.4": {
           "version": "0.2.4",
@@ -222,7 +305,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.5": {
           "version": "0.2.5",
@@ -250,7 +336,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.6": {
           "version": "0.2.6",
@@ -278,7 +367,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         },
         "0.2.7": {
           "version": "0.2.7",
@@ -306,7 +398,10 @@
           "artifacts": [
             "assets/*.ico",
             "assets/*.png"
-          ]
+          ],
+          "custom": {
+            "mvenv": "auracore"
+          }
         }
       },
       "createdAt": "2026-12-05T14:34:57.937960+00:00",
@@ -324,6 +419,9 @@
       "tracks": {
         "stable": "0.2.7",
         "branch:main": "0.2.7"
+      },
+      "custom": {
+        "mvenv": "auracore"
       }
     },
     "benchwarmer": {
@@ -463,6 +561,15 @@
       "tracks": {
         "stable": "2.0.3",
         "branch:main": "2.0.3"
+      }
+    }
+  },
+  "custom": {
+    "mvenvs": {
+      "auracore": {
+        "specUri": "mvenvs/auracore.yaml",
+        "sha256": "f5172890ec8aaffa1935b5afcc40c380bcd2a5e6ba7a62643a540e02fe944198",
+        "version": "1.0.0"
       }
     }
   }
