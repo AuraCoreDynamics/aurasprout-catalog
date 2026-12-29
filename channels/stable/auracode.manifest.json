@@ -1,31 +1,46 @@
 {
-  "$schema": "https://auragrid.io/schemas/app.manifest.schema.json",
   "appId": "auracode",
   "name": "AuraCode - Unified DevSecOps & BLACK Deterministic Engineering Plane",
-  "version": "1.1.0",
-  "description": "Terminal-native, vendor-agnostic AI coding assistant powered by Federated Mixture-of-Experts",
-  "websiteUrl": "https://github.com/AuraCoreDynamics/auracode",
-  "repositoryUrl": "https://github.com/AuraCoreDynamics/auracode.git",
+  "version": "1.2.0",
   "services": [
     {
       "masId": "auracode-workbench",
-      "displayName": "AuraCode & BLACK Supervisory Oversight Workbench",
       "mode": "LocalOnly",
       "runtime": "Python",
+      "restartPolicy": "OnFailure",
+      "maxRestartAttempts": 3,
+      "displayName": "AuraCode & BLACK Supervisory Oversight Workbench",
       "pythonConfig": {
-        "scriptPath": "src/black_framework/cli.py",
         "pythonExecutable": "python",
-        "arguments": "-m black_framework.cli ui --port 8765",
-        "managedVenv": "auracore",
-        "managedVenvName": "auracore"
+        "scriptPath": "src/auracode/black/cli.py",
+        "arguments": "-m auracode.black.cli ui --port 8765",
+        "managedVenv": "auracore"
+      }
+    },
+    {
+      "masId": "auracode-issue-curator",
+      "mode": "CellSingleton",
+      "runtime": "Python",
+      "restartPolicy": "OnFailure",
+      "maxRestartAttempts": 3,
+      "displayName": "AuraCode Issue-Curator & Effort Aggregation MAS",
+      "pythonConfig": {
+        "pythonExecutable": "python",
+        "scriptPath": "src/auracode/curator/mas.py",
+        "arguments": "-m auracode.curator.mas",
+        "managedVenv": "auracore"
       }
     }
   ],
+  "$schema": "https://auragrid.io/schemas/app.manifest.schema.json",
+  "description": "Terminal-native, vendor-agnostic AI coding assistant powered by Federated Mixture-of-Experts",
+  "websiteUrl": "https://github.com/AuraCoreDynamics/auracode",
+  "repositoryUrl": "https://github.com/AuraCoreDynamics/auracode.git",
   "guiEntryPoints": [
     {
       "name": "workbench",
       "context": "Python",
-      "entryCommand": "python -m black_framework.cli ui --port {port}",
+      "entryCommand": "python -m auracode.black.cli ui --port {port}",
       "description": "Launch Unified AuraCode & BLACK Oversight Workbench"
     }
   ],
@@ -33,10 +48,12 @@
     "channels": [
       "stable"
     ],
+    "createDesktopShortcut": true,
+    "createLaunchers": true,
     "artifacts": [
-      "src/black_framework/schemas/*.json",
-      "src/black_framework/framework_registry.yaml",
-      "src/black_framework/packs/*.md"
+      "src/auracode/black/schemas/*.json",
+      "src/auracode/black/framework_registry.yaml",
+      "src/auracode/black/packs/*.md"
     ],
     "skills": [
       "skills/black",
@@ -47,15 +64,8 @@
       "skills/black-preflight-and-redteam",
       "skills/black-sync-skills"
     ],
-    "entrypointCommand": "python -m black_framework.cli ui --port {port}",
+    "entrypointCommand": "python -m auracode.black.cli ui --port {port}",
     "defaultPort": 8765,
-    "managedVenvName": "auracore",
-    "compatibleMvenvs": [
-      "auracore"
-    ],
-    "mvenvVersion": "1.0.0",
-    "createDesktopShortcut": true,
-    "createLaunchers": true,
     "tags": [
       "auracode",
       "black",
@@ -66,6 +76,11 @@
       "sbom",
       "workbench",
       "control-plane"
-    ]
+    ],
+    "managedVenvName": "auracore",
+    "compatibleMvenvs": [
+      "auracore"
+    ],
+    "mvenvVersion": "1.0.0"
   }
 }

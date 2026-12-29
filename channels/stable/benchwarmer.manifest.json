@@ -4,7 +4,7 @@
   "version": "0.1.2",
   "services": [
     {
-      "masId": "benchwarmer-oracle",
+      "masId": "benchwarmer-service",
       "mode": "LocalOnly",
       "runtime": "Python",
       "restartPolicy": "OnFailure",
@@ -12,7 +12,8 @@
       "displayName": "BenchWarmer Oracle Service",
       "pythonConfig": {
         "pythonExecutable": "python",
-        "arguments": "-m benchwarmer.cli gui"
+        "serviceClass": "benchwarmer.service:BenchWarmerService",
+        "managedVenv": "auracore"
       }
     }
   ],
@@ -44,6 +45,10 @@
       "oracle",
       "llm",
       "routing"
+    ],
+    "managedVenvName": "auracore",
+    "compatibleMvenvs": [
+      "auracore"
     ]
   }
 }
