@@ -3,13 +3,13 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-31T00:41:43.176997+00:00",
+  "updatedAt": "2026-12-31T02:31:46.508805+00:00",
   "apps": {
     "auracode": {
       "appId": "auracode",
       "name": "AuraCode - Unified DevSecOps & BLACK Deterministic Engineering Plane",
       "displayName": "AuraCode - Unified DevSecOps & BLACK Deterministic Engineering Plane",
-      "latestVersion": "1.2.0+main-9d4089c",
+      "latestVersion": "1.2.0+main-5a91045",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -93,10 +93,55 @@
             "src/auracode/black/framework_registry.yaml",
             "src/auracode/black/packs/*.md"
           ]
+        },
+        "1.2.0+main-5a91045": {
+          "version": "1.2.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-31T02:31:42.338861+00:00",
+          "releaseId": "1.2.0+main-5a91045",
+          "sourceFingerprint": "sha256:5a910456ebe446ab3244ce01b7e2c71af8e57aacbe98b8e20c9d6c81bd06db11",
+          "bundleFilename": "auracode-1.2.0+main-5a91045.apkg",
+          "bundleSha256": "5a910456ebe446ab3244ce01b7e2c71af8e57aacbe98b8e20c9d6c81bd06db11",
+          "bundleSizeBytes": 925818,
+          "gitBranch": "main",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/auracode.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "880abe6ab69965a5d85a2eb9b41d498d26ba1947",
+            "materializedAt": "2026-12-31T02:31:40.649033+00:00"
+          },
+          "bundleUrl": "apps/auracode/auracode-1.2.0+main-5a91045.apkg",
+          "manifestSha256": "e473167efce18dccd8cf012ae0d7d4c860a2a6e26a7b14eac4282c2303ae6f4b",
+          "manifestUri": "channels/stable/auracode.manifest.json",
+          "entrypointCommand": "python -m auracode.black.cli ui --port {port}",
+          "defaultPort": 8765,
+          "artifacts": [
+            "src/auracode/black/schemas/*.json",
+            "src/auracode/black/framework_registry.yaml",
+            "src/auracode/black/packs/*.md"
+          ],
+          "custom": {
+            "providesContracts": [
+              {
+                "id": "auracore.code",
+                "version": "1.2.0"
+              }
+            ],
+            "dependencies": [
+              {
+                "contractId": "auracore.router",
+                "version": ">=0.7.0",
+                "preferredImplementationAppId": "aurarouter",
+                "optional": true
+              }
+            ]
+          }
         }
       },
       "createdAt": "2026-12-05T23:18:05.003724+00:00",
-      "updatedAt": "2026-12-31T00:24:42.757131+00:00",
+      "updatedAt": "2026-12-31T02:31:42.338896+00:00",
       "description": "Terminal-native, vendor-agnostic AI coding assistant powered by Federated Mixture-of-Experts",
       "websiteUrl": "https://github.com/AuraCoreDynamics/auracode",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/auracode.git",
@@ -112,8 +157,8 @@
         "control-plane"
       ],
       "tracks": {
-        "stable": "1.2.0+main-9d4089c",
-        "branch:main": "1.2.0+main-9d4089c"
+        "stable": "1.2.0+main-5a91045",
+        "branch:main": "1.2.0+main-5a91045"
       },
       "custom": {
         "mvenv": "auracore"
@@ -123,7 +168,7 @@
       "appId": "aurarouter",
       "name": "AuraRouter - Multi-Model MCP Routing Fabric",
       "displayName": "AuraRouter - Multi-Model MCP Routing Fabric",
-      "latestVersion": "0.7.0+main-05bf2d8",
+      "latestVersion": "0.7.0+main-1b9a84e",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -188,10 +233,49 @@
           "manifestSha256": "00969561e3c20c210cae0c7b8aa86aec92f8244813c3a2ab3e70a9941559c42f",
           "manifestUri": "channels/stable/aurarouter.manifest.json",
           "entrypointCommand": "-m aurarouter.gui.app"
+        },
+        "0.7.0+main-1b9a84e": {
+          "version": "0.7.0",
+          "channel": "stable",
+          "releaseDate": "2026-12-31T02:31:45.596990+00:00",
+          "releaseId": "0.7.0+main-1b9a84e",
+          "sourceFingerprint": "sha256:1b9a84e841350a15f4c1165cc2b16f85bdf217402379b09076ec556f6da7b09d",
+          "bundleFilename": "aurarouter-0.7.0+main-1b9a84e.apkg",
+          "bundleSha256": "1b9a84e841350a15f4c1165cc2b16f85bdf217402379b09076ec556f6da7b09d",
+          "bundleSizeBytes": 17245079,
+          "gitBranch": "main",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/aurarouter.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "290ef3be570552e43c35cdcd954f18e627f791c1",
+            "materializedAt": "2026-12-31T02:31:42.824658+00:00"
+          },
+          "bundleUrl": "apps/aurarouter/aurarouter-0.7.0+main-1b9a84e.apkg",
+          "manifestSha256": "1dae028bed68eee2b2fbdcc2613dae03e6e09b24292ed1527423958f4d5d61da",
+          "manifestUri": "channels/stable/aurarouter.manifest.json",
+          "entrypointCommand": "-m aurarouter.gui.app",
+          "custom": {
+            "providesContracts": [
+              {
+                "id": "auracore.router",
+                "version": "0.7.0"
+              }
+            ],
+            "dependencies": [
+              {
+                "contractId": "auracore.benchwarmer",
+                "version": ">=0.1.0",
+                "preferredImplementationAppId": "benchwarmer",
+                "optional": true
+              }
+            ]
+          }
         }
       },
       "createdAt": "2026-12-05T14:37:03.770341+00:00",
-      "updatedAt": "2026-12-31T00:24:40.176696+00:00",
+      "updatedAt": "2026-12-31T02:31:45.597022+00:00",
       "description": "Multi-model MCP routing fabric for local and cloud LLMs with PySide6 desktop GUI and AuraGrid MAS host",
       "websiteUrl": "https://auracoredynamics.com/aurarouter/",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/aurarouter.git",
@@ -203,8 +287,8 @@
         "inference"
       ],
       "tracks": {
-        "stable": "0.7.0+main-05bf2d8",
-        "branch:main": "0.7.0+main-05bf2d8"
+        "stable": "0.7.0+main-1b9a84e",
+        "branch:main": "0.7.0+main-1b9a84e"
       },
       "custom": {
         "mvenv": "auracore"
@@ -357,7 +441,7 @@
       "appId": "aurasprout",
       "name": "AuraSprout - Off-Grid Local App Hub & Packager",
       "displayName": "AuraSprout - Off-Grid Local App Hub & Packager",
-      "latestVersion": "0.4.2+main-6d7469c",
+      "latestVersion": "0.4.3",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -766,10 +850,38 @@
             "assets/*.ico",
             "assets/*.png"
           ]
+        },
+        "0.4.3": {
+          "version": "0.4.3",
+          "channel": "stable",
+          "releaseDate": "2026-12-31T02:31:40.160031+00:00",
+          "releaseId": "0.4.3",
+          "sourceFingerprint": "sha256:7282b3996323ea7da4b52ec806779dcc7121bf4f1e5e8329dfb4fb76f6623e2b",
+          "bundleFilename": "aurasprout-0.4.3.apkg",
+          "bundleSha256": "7282b3996323ea7da4b52ec806779dcc7121bf4f1e5e8329dfb4fb76f6623e2b",
+          "bundleSizeBytes": 24754133,
+          "gitBranch": "main",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "97c7848f2bc29f6274028011a8a6020acaeed6d2",
+            "materializedAt": "2026-12-31T02:31:37.562167+00:00"
+          },
+          "bundleUrl": "apps/aurasprout/aurasprout-0.4.3.apkg",
+          "manifestSha256": "f6a02407a5c2efe6f437e727d221d90ac1d6b3d69c127b8db1f2d65a25c08e4c",
+          "manifestUri": "channels/stable/aurasprout.manifest.json",
+          "entrypointCommand": "-m aurasprout desktop",
+          "defaultPort": 8770,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ]
         }
       },
       "createdAt": "2026-12-05T14:34:57.937960+00:00",
-      "updatedAt": "2026-12-31T00:41:43.177008+00:00",
+      "updatedAt": "2026-12-31T02:31:40.160064+00:00",
       "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.",
       "websiteUrl": "https://auracoredynamics.com/aurasprout/",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
@@ -781,8 +893,8 @@
         "desktop"
       ],
       "tracks": {
-        "stable": "0.4.2+main-6d7469c",
-        "branch:main": "0.4.2+main-6d7469c"
+        "stable": "0.4.3",
+        "branch:main": "0.4.3"
       },
       "custom": {
         "mvenv": "auracore"
@@ -792,7 +904,7 @@
       "appId": "benchwarmer",
       "name": "BenchWarmer - Offline LLM Benchmark Oracle",
       "displayName": "BenchWarmer - Offline LLM Benchmark Oracle",
-      "latestVersion": "0.1.2+main-a97adb3",
+      "latestVersion": "0.1.2+main-f06add4",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -900,10 +1012,41 @@
           "manifestSha256": "35f523a8166c31fbfe9a2bde32c29d0bb8e67de8e8c47690044e8a49b242b615",
           "manifestUri": "channels/stable/benchwarmer.manifest.json",
           "entrypointCommand": "-m benchwarmer.cli gui"
+        },
+        "0.1.2+main-f06add4": {
+          "version": "0.1.2",
+          "channel": "stable",
+          "releaseDate": "2026-12-31T02:31:46.508783+00:00",
+          "releaseId": "0.1.2+main-f06add4",
+          "sourceFingerprint": "sha256:f06add48b6b6aff872fc7cfd9c26d295a05b20c52dc8e26fbd6eb0a0b1032022",
+          "bundleFilename": "benchwarmer-0.1.2+main-f06add4.apkg",
+          "bundleSha256": "f06add48b6b6aff872fc7cfd9c26d295a05b20c52dc8e26fbd6eb0a0b1032022",
+          "bundleSizeBytes": 2795199,
+          "gitBranch": "main",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "751e98a69bb57d84b25f292af24933676931769e",
+            "materializedAt": "2026-12-31T02:31:46.088445+00:00"
+          },
+          "bundleUrl": "apps/benchwarmer/benchwarmer-0.1.2+main-f06add4.apkg",
+          "manifestSha256": "a5d854d9640f44904f7c80b0faf40489dda1f39c23b631cc65eb9a9a25c9598d",
+          "manifestUri": "channels/stable/benchwarmer.manifest.json",
+          "entrypointCommand": "-m benchwarmer.cli gui",
+          "custom": {
+            "providesContracts": [
+              {
+                "id": "auracore.benchwarmer",
+                "version": "0.1.2"
+              }
+            ]
+          }
         }
       },
       "createdAt": "2026-12-05T14:35:52.642509+00:00",
-      "updatedAt": "2026-12-31T00:24:43.938983+00:00",
+      "updatedAt": "2026-12-31T02:31:46.508815+00:00",
       "description": "Offline Zero-Dependency LLM Benchmark Oracle & Pareto Routing GUI",
       "websiteUrl": "https://auracoredynamics.com",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/BenchWarmer.git",
@@ -915,8 +1058,8 @@
         "routing"
       ],
       "tracks": {
-        "stable": "0.1.2+main-a97adb3",
-        "branch:main": "0.1.2+main-a97adb3"
+        "stable": "0.1.2+main-f06add4",
+        "branch:main": "0.1.2+main-f06add4"
       }
     },
     "bijou": {

@@ -37,6 +37,12 @@
       "description": "BenchWarmer offline LLM benchmark oracle CLI"
     }
   ],
+  "providesContracts": [
+    {
+      "id": "auracore.benchwarmer",
+      "version": "0.1.2"
+    }
+  ],
   "distribution": {
     "channels": [
       "stable"

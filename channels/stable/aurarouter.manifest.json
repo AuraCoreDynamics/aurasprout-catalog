@@ -45,6 +45,20 @@
       "description": "AuraRouter multi-model MCP routing CLI"
     }
   ],
+  "providesContracts": [
+    {
+      "id": "auracore.router",
+      "version": "0.7.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "contractId": "auracore.benchwarmer",
+      "version": ">=0.1.0",
+      "preferredImplementationAppId": "benchwarmer",
+      "optional": true
+    }
+  ],
   "distribution": {
     "channels": [
       "stable"

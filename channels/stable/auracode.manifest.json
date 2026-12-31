@@ -58,6 +58,20 @@
       "description": "BLACK deterministic engineering plane CLI"
     }
   ],
+  "providesContracts": [
+    {
+      "id": "auracore.code",
+      "version": "1.2.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "contractId": "auracore.router",
+      "version": ">=0.7.0",
+      "preferredImplementationAppId": "aurarouter",
+      "optional": true
+    }
+  ],
   "distribution": {
     "channels": [
       "stable"
