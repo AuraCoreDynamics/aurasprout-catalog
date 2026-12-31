@@ -1,7 +1,7 @@
 {
   "appId": "aurasprout",
   "name": "AuraSprout - Off-Grid Local App Hub & Packager",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "services": [
     {
       "masId": "aurasprout-ui",
@@ -12,8 +12,7 @@
       "displayName": "AuraSprout Management Web UI",
       "pythonConfig": {
         "pythonExecutable": "python",
-        "arguments": "-m aurasprout ui --port 8770",
-        "managedVenv": "auracore"
+        "arguments": "-m aurasprout ui --port 8770"
       }
     },
     {
@@ -25,8 +24,7 @@
       "displayName": "AuraSprout Tray & Catalog Sync Agent",
       "pythonConfig": {
         "pythonExecutable": "python",
-        "arguments": "-m aurasprout tray",
-        "managedVenv": "auracore"
+        "arguments": "-m aurasprout tray"
       }
     }
   ],
@@ -55,6 +53,14 @@
       "entryCommand": "-m aurasprout ui --port {port}",
       "description": "Launch AuraSprout Management Web UI server",
       "iconPath": "assets/aurasprout.ico"
+    }
+  ],
+  "cliEntryPoints": [
+    {
+      "name": "aurasprout",
+      "context": "Python",
+      "entryCommand": "-m aurasprout",
+      "description": "AuraSprout CLI for packaging, catalogs, installs, and MVenvs"
     }
   ],
   "distribution": {
@@ -87,11 +93,6 @@
       "zip",
       "exe",
       "msi"
-    ],
-    "managedVenvName": "auracore",
-    "compatibleMvenvs": [
-      "auracore"
-    ],
-    "mvenvVersion": "1.0.0"
+    ]
   }
 }

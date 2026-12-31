@@ -12,8 +12,7 @@
       "displayName": "AuraSeed Runtime & MVenv API",
       "pythonConfig": {
         "pythonExecutable": "python",
-        "arguments": "-m auraseed serve --port 7099",
-        "managedVenv": "auracore"
+        "arguments": "-m auraseed serve --port 7099"
       }
     }
   ],
@@ -28,6 +27,14 @@
       "entryCommand": "-m auraseed gui",
       "description": "Launch AuraSeed Sovereign Runtime & MVenv Manager desktop UI",
       "iconPath": "assets/auraseed.ico"
+    }
+  ],
+  "cliEntryPoints": [
+    {
+      "name": "auraseed",
+      "context": "Python",
+      "entryCommand": "-m auraseed",
+      "description": "AuraSeed Runtime & MVenv management CLI"
     }
   ],
   "distribution": {
@@ -50,11 +57,6 @@
       "mvenv",
       "runtime",
       "sovereign"
-    ],
-    "managedVenvName": "auracore",
-    "compatibleMvenvs": [
-      "auracore"
-    ],
-    "mvenvVersion": "1.0.0"
+    ]
   }
 }
