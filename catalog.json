@@ -3,7 +3,7 @@
   "description": "Unified zero-privilege AuraCore application catalog",
   "version": "1.0.0",
   "baseUrl": null,
-  "updatedAt": "2026-12-31T02:31:46.508805+00:00",
+  "updatedAt": "2026-12-31T02:53:14.659223+00:00",
   "apps": {
     "auracode": {
       "appId": "auracode",
@@ -441,7 +441,7 @@
       "appId": "aurasprout",
       "name": "AuraSprout - Off-Grid Local App Hub & Packager",
       "displayName": "AuraSprout - Off-Grid Local App Hub & Packager",
-      "latestVersion": "0.4.3",
+      "latestVersion": "0.4.4",
       "channel": "stable",
       "isDefault": false,
       "versions": {
@@ -878,10 +878,38 @@
             "assets/*.ico",
             "assets/*.png"
           ]
+        },
+        "0.4.4": {
+          "version": "0.4.4",
+          "channel": "stable",
+          "releaseDate": "2026-12-31T02:53:14.659201+00:00",
+          "releaseId": "0.4.4",
+          "sourceFingerprint": "sha256:9b818d720a8b53c2dbc57faf2fa590d29a9adf1ca48b9e173ed72227b1655bdb",
+          "bundleFilename": "aurasprout-0.4.4.apkg",
+          "bundleSha256": "9b818d720a8b53c2dbc57faf2fa590d29a9adf1ca48b9e173ed72227b1655bdb",
+          "bundleSizeBytes": 24755586,
+          "gitBranch": "main",
+          "provenance": {
+            "sourceType": "git",
+            "gitUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
+            "gitRef": "main",
+            "gitBranch": "main",
+            "gitCommitSha": "f6faf140947219d0119a7a0ffbc5cc7106e7aad4",
+            "materializedAt": "2026-12-31T02:53:11.432354+00:00"
+          },
+          "bundleUrl": "apps/aurasprout/aurasprout-0.4.4.apkg",
+          "manifestSha256": "76355c88e1caee420faca5892d682607c94ed9d793f057f54e9131e27d301b54",
+          "manifestUri": "channels/stable/aurasprout.manifest.json",
+          "entrypointCommand": "-m aurasprout desktop",
+          "defaultPort": 8770,
+          "artifacts": [
+            "assets/*.ico",
+            "assets/*.png"
+          ]
         }
       },
       "createdAt": "2026-12-05T14:34:57.937960+00:00",
-      "updatedAt": "2026-12-31T02:31:40.160064+00:00",
+      "updatedAt": "2026-12-31T02:53:14.659234+00:00",
       "description": "Zero-privilege .apkg packager, catalog/source distributor, user-space installer, and off-grid single-machine auragrid-api process & MAS runner.",
       "websiteUrl": "https://auracoredynamics.com/aurasprout/",
       "repositoryUrl": "https://github.com/AuraCoreDynamics/aurasprout.git",
@@ -893,8 +921,8 @@
         "desktop"
       ],
       "tracks": {
-        "stable": "0.4.3",
-        "branch:main": "0.4.3"
+        "stable": "0.4.4",
+        "branch:main": "0.4.4"
       },
       "custom": {
         "mvenv": "auracore"
@@ -1121,7 +1149,7 @@
     "mvenvs": {
       "auracore": {
         "specUri": "mvenvs/auracore.yaml",
-        "sha256": "4fc12d949f861fea4c782e77b7f6efef03f92ede97c886b1ed6087564a183f88",
+        "sha256": "5c127e5b5fa6b19732867769f7e6ff23dd4e5fb6044a46ac85f41aed7ea06513",
         "version": "1.1.0"
       }
     }
